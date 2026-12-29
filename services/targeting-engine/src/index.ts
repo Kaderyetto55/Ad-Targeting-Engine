@@ -1,5 +1,5 @@
 import express from 'express';
-import logger from '../../../../shared/utils/logger';
+import logger from '../../../shared/utils/logger';
 import healthRouter from './routes/health';
 import matchRouter from './routes/match';
 import errorHandler from './middleware/errorHandler';

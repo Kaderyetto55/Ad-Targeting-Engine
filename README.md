@@ -1,14 +1,15 @@
 # Ad Targeting Engine
 
-A real-time advertising targeting system built with microservices architecture, designed for streaming platforms to deliver personalized ads based on user behavior and preferences.
+**A learning project that builds a profile from what a viewer does on a streaming site, then picks the ads that fit.** All data is made up.
 
 ## 🎯 Overview
 
-This project implements a complete ad targeting pipeline that:
-- Processes real-time user events from streaming platforms
-- Builds and maintains user profiles based on behavior
-- Matches users with relevant ad campaigns
-- Provides real-time analytics and monitoring
+- Takes in viewer events, such as watching a stream or clicking an ad
+- Builds a profile of interests that fade over time
+- Matches a profile with ad campaigns by age, country, interest, device and hour
+- Shows events live on a dashboard
+
+**A safety fix worth knowing about:** ads limited by age or country were shown to anyone whose age or country was *unknown*. It is like a door guard who checks ID, but lets in people who say they have none. A test now covers it, and unknown means no ad.
 
 ## 🏗️ Architecture
 
@@ -96,15 +97,17 @@ This project implements a complete ad targeting pipeline that:
 
 ## 🧪 Testing
 
-### Automated Test
+### Unit tests
+
 ```bash
-./test-pipeline.sh
+pnpm test
 ```
 
-### Manual Test
-```bash
-./manual-test.sh
-```
+Nine tests cover the matching rules and the profile scores. They need no Redis or Postgres.
+
+### Scripts for a running system
+
+`./test-pipeline.sh` and `./manual-test.sh` need every service to be running.
 
 ### API Testing
 ```bash
@@ -175,15 +178,14 @@ VITE_API_URL=http://localhost:3000
 VITE_WS_URL=http://localhost:4000
 ```
 
-## 📈 Features
+## Limitations
 
-- **Real-time Event Processing**: Stream user events through Redis
-- **User Profile Building**: Dynamic profile creation based on behavior
-- **Ad Targeting**: Intelligent campaign matching
-- **Live Dashboard**: Real-time monitoring and analytics
-- **WebSocket Integration**: Live updates to frontend
-- **Docker Support**: Containerized deployment
-- **TypeScript**: Full type safety across services
+- The unit tests cover two services. The full system has not been run since these changes.
+- `pnpm run build` still fails on type errors in the API gateway and the targeting engine, so the Docker images do not build either. `pnpm run dev` works for the targeting engine.
+- Matching needs a full profile in the request. Sending only a `userId` returns an error, because that lookup was never built.
+- `init.sql` does not create the `campaigns` table, so campaigns must be placed in Redis or the table added by hand.
+- Ad hours ignore the day of the week, and budgets are never checked, so a campaign would never stop.
+- There is no login and no consent step. A real system that profiles people needs both.
 
 ## 🛠️ Development
 
@@ -203,28 +205,6 @@ VITE_WS_URL=http://localhost:4000
 ## 📚 Documentation
 
 - [Test Scenario Guide](TEST_SCENARIO.md)
-- [API Documentation](docs/api.md)
-- [Deployment Guide](docs/deployment.md)
+- [Project documentation](PROJECT_DOCUMENTATION.md), the original design. It describes more than was built.
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🆘 Support
-
-For support and questions:
-- Create an issue on GitHub
-- Check the documentation
-- Review the test scenarios
-
----
-
-**Built with ❤️ for real-time advertising targeting**
+Built by Abdoul Kader Camara

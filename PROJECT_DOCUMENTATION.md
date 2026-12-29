@@ -488,7 +488,7 @@ docker exec -it ad_postgres psql -U postgres -d ad_targeting -c "SELECT * FROM u
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+No license has been chosen yet.
 
 ---
 

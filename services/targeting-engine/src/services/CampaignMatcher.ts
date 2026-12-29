@@ -21,15 +21,16 @@ export class CampaignMatcher {
       .map((campaign) => {
         const reasons: string[] = [];
         let score = 0;
-        // Demographics
-        if (campaign.targeting.demographics && profile.demographics) {
-          if (campaign.targeting.demographics.ageRanges && profile.demographics.ageRange) {
-            if (!campaign.targeting.demographics.ageRanges.includes(profile.demographics.ageRange)) {
+        // Demographics. If the campaign sets a limit and the user's value is
+        // unknown, do not show the ad: "unknown" might mean under age.
+        if (campaign.targeting.demographics) {
+          if (campaign.targeting.demographics.ageRanges) {
+            if (!profile.demographics.ageRange || !campaign.targeting.demographics.ageRanges.includes(profile.demographics.ageRange)) {
               reasons.push('age mismatch');
               return null;
             }
           }
-          if (campaign.targeting.demographics.locations && profile.demographics.location) {
+          if (campaign.targeting.demographics.locations) {
             if (!campaign.targeting.demographics.locations.includes(profile.demographics.location)) {
               reasons.push('location mismatch');
               return null;
@@ -50,7 +51,7 @@ export class CampaignMatcher {
           }
         }
         // Geo
-        if (campaign.targeting.geoLocations.length > 0 && profile.demographics.location) {
+        if (campaign.targeting.geoLocations.length > 0) {
           if (!campaign.targeting.geoLocations.includes(profile.demographics.location)) {
             reasons.push('geo mismatch');
             return null;
@@ -94,4 +95,4 @@ export class CampaignMatcher {
       count: eligible.length,
     };
   }
-} 
+}

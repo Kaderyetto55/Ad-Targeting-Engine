@@ -44,7 +44,7 @@ redisSubscriber.on('message', (channel, message) => {
   }
 });
 
-const PORT = process.env.PORT || 4010;
+const PORT = process.env.PORT || 4000;
 server.listen(PORT, () => {
   console.log(`WS Gateway listening on port ${PORT}`);
-}); 
+});
