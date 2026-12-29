@@ -47,8 +47,8 @@
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Kaderyetto55/Ad-Tageting-Engine.git
-   cd Ad-Tageting-Engine
+   git clone https://github.com/Kaderyetto55/Ad-Targeting-Engine.git
+   cd Ad-Targeting-Engine
    ```
 
 2. **Install dependencies**
